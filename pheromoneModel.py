@@ -913,7 +913,7 @@ def simulateYJunctionTravel(c1=0, c2=0, f1=False, f2=False, ratio_ar=None,
 # Food appears at the left branch for gl_trial_duration (45 minutes),
 # then moves to the right branch for 45 minutes,
 # then moves back to the left branch for 45 minutes.
-def simulateDynamic(parameter_bundle = gl_parameter_bundle_opt_12, plot_p=True):
+def simulateDynamic(parameter_bundle = gl_parameter_bundle_opt_4, plot_p=True):
     duration = gl_trial_duration
     ratio_ar = []
     ph1 = 0

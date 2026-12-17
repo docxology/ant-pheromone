@@ -3,7 +3,7 @@
 This software companion documents the existing numerical reproduction.
 The published study has its own [journal DOI](https://doi.org/10.1016/j.cogsys.2023.02.005).
 The numbered sections, configuration, preamble, bibliography, and
-[comparison figure assets](assets/) live here.
+[comparison figure assets](assets/README.md) live here.
 
 To regenerate the figure under the [pinned numerical environment](../README.md#setup),
 run this command from the repository root.

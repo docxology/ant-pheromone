@@ -316,18 +316,18 @@ gl_initial_parameter_bundle = {'c1': 10,
 #[9.99561681e+00, 3.99999984e-02, 6.44159619e+00, 2.00000000e-02, 1.42554956e-01,
 # 5.33265636e+00, 2.92366609e+00, 5.11085502e-01, 1.53755136e+00, 7.83079870e+00,
 # 1.10000000e-02, 1.10000000e-03]
-#fun: 0.011505089101438139
+#fun: 0.01150508907447618  (score of the stored bundle below)
 #2022/12/02
-gl_parameter_bundle_opt_12 =  {'c1': 10.0,
-                               'c2': .04,
-                               'amp_A': 6.44,
+gl_parameter_bundle_opt_12 =  {'c1': 9.99561681,
+                               'c2': 0.0399999984,
+                               'amp_A': 6.44159619,
                                'noise_level': .02,  #amp_B
-                               'amp_C': .143,
-                               's_m': 5.33,
-                               'd_0_m': 2.92,
-                               's_0': 0.511,
-                               's_r': 1.54,
-                               'd_0_r': 7.83,
+                               'amp_C': 0.142554956,
+                               's_m': 5.33265636,
+                               'd_0_m': 2.92366609,
+                               's_0': 0.511085502,
+                               's_r': 1.53755136,
+                               'd_0_r': 7.8307987,
                                'rate_exploit': .011,
                                'rate_explore': .0011}
 
@@ -338,17 +338,17 @@ gl_parameter_bundle_opt_12 =  {'c1': 10.0,
 #[1.00000000e+01, 1.00000000e+00, 2.27435659e+00, 2.00000000e-02, 2.63689725e-01,
 # 6.87175514e-01, 2.09627981e+00, 2.60883899e-01, 1.93488570e+00, 9.94319314e+00,
 # 1.00000000e+00, 1.00000000e-03]
-#exp4 score function:  fun: 0.8176292217031855
+#Score of the stored bundle below: 0.8176292217031941
 gl_parameter_bundle_opt_4 =  {'c1': 10.0,          #not applicable to Experiment 4
                               'c2': 1.0,           #not applicable to Experiment 4
-                              'amp_A': 2.27,
+                              'amp_A': 2.27435659,
                               'noise_level': .02,  #amp_B, clamped
-                              'amp_C': .264,
-                              's_m': .687,
-                              'd_0_m': 2.1,
-                              's_0': .261,
-                              's_r': 1.93,
-                              'd_0_r': 9.4,
+                              'amp_C': 0.263689725,
+                              's_m': 0.687175514,
+                              'd_0_m': 2.09627981,
+                              's_0': 0.260883899,
+                              's_r': 1.9348857,
+                              'd_0_r': 9.94319314,
                               'rate_exploit': 1.0,
                               'rate_explore': .001}
 
@@ -363,18 +363,18 @@ gl_parameter_bundle_opt_4 =  {'c1': 10.0,          #not applicable to Experiment
 #[1.00000000e+01, 1.55469755e+00, 4.92641508e+00, 2.00000000e-02, 2.97714774e-01,
 # 1.58243603e+00, 1.61971247e+00, 6.17344640e-01, 1.81683308e+00, 7.71275223e+00,
 # 8.16419469e-03, 1.00000000e-03]
-#fun: 0.5214666920149161
+#Score of the stored bundle below: 0.5214666920149144
 gl_parameter_bundle_opt_124 =  {'c1': 10.0,          #applicable only to Experiment 1/2
-                                'c2': 1.55,          #applicable only to Experiment 1/2
-                                'amp_A': 4.92,
+                                'c2': 1.55469755,    #applicable only to Experiment 1/2
+                                'amp_A': 4.92641508,
                                 'noise_level': .02,  #amp_B, clamped
-                                'amp_C': .298,
-                                's_m': 1.58,
-                                'd_0_m': 1.61,
-                                's_0': .617,
-                                's_r': 1.81,
-                                'd_0_r': 7.71,
-                                'rate_exploit': .0082,
+                                'amp_C': 0.297714774,
+                                's_m': 1.58243603,
+                                'd_0_m': 1.61971247,
+                                's_0': 0.61734464,
+                                's_r': 1.81683308,
+                                'd_0_r': 7.71275223,
+                                'rate_exploit': .00816419469,
                                 'rate_explore': .001}
 
 
@@ -465,10 +465,12 @@ def printParameterBundle(parameter_bundle):
 #ph1 and ph2, assuming some starting amounts of ph1 and ph2, and exponential decay over time.
 #The table is represented just as a list of entries of the form,  (ph1, ph2, frac),
 #with values of frac coming from the two curves of Dussutour Fig. 2.
+#Starting concentrations at or below the noise floor are clamped to the floor,
+#matching the convention used by exp12ScoreFunction.
 def setupTable(c1=10, c2=1):
     lut_ph1_ph2_frac = []  # (ph1, ph2, frac)
-    c1 = c1 - gl_noise_level
-    c2 = c2 - gl_noise_level
+    c1 = max(c1 - gl_noise_level, gl_noise_level)
+    c2 = max(c2 - gl_noise_level, gl_noise_level)
     global gl_decay
     gl_decay = figureDecayRate(c1, gl_decay_time, gl_noise_level)
     for i in range(len(gl_frac_table_e)):
@@ -520,8 +522,8 @@ def runExp12_LookupModel(c1=10, c2=1):
     global gl_decay, gl_lut
     duration = 120
     gl_lut = setupTable(c1, c2)
-    c1 = c1 - gl_noise_level
-    c2 = c2 - gl_noise_level
+    c1 = max(c1 - gl_noise_level, gl_noise_level)
+    c2 = max(c2 - gl_noise_level, gl_noise_level)
     fig = plt.figure()
     ax1 = fig.add_subplot(121)
     ax2 = fig.add_subplot(122)
@@ -710,8 +712,8 @@ def runExp12_AnalyticalModel(parameter_bundle = gl_initial_parameter_bundle):
     s_r = parameter_bundle.get('s_r')
     d_0_r = parameter_bundle.get('d_0_r')
 
-    c1 = c1 - noise_level
-    c2 = c2 - noise_level
+    c1 = max(c1 - noise_level, noise_level)
+    c2 = max(c2 - noise_level, noise_level)
     decay_time = 90
 
     decay_rate = figureDecayRate(c1, decay_time, noise_level)

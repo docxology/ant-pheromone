@@ -443,13 +443,10 @@ def parameterBundleArrayToDict(parameter_bundle):
 
 #parameter_bundle can be either the array or the dict form
 def printParameterBundle(parameter_bundle):
-    if type(parameter_bundle) is list:
-        parameter_bundle_dict = parameterBundleArrayToDict(parameter_bundle)
-    elif type(parameter_bundle) is dict:
-        parameter_bundle_dict = parameter_bundle
+    parameter_bundle_dict = parameterBundleArrayToDict(parameter_bundle)
     print('c1: ' + str(parameter_bundle_dict.get('c1')) + '  c2: ' + str(parameter_bundle_dict.get('c2')))
     print('amp_A: ' + str(parameter_bundle_dict.get('amp_A')) + '  noise_level: ' + str(parameter_bundle_dict.get('noise_level')) + '  amp_C: ' + str(parameter_bundle_dict.get('amp_C')))
-    print('s_m: ' + str(parameter_bundle_dict.get('s_m')) + '  d_0_m: ' + str(parameter_bundle_dict.get('d_0_m')) + '  s_0: ' + str(parameter_bundle_dict.get('s_0')) +'  s_r: ' + str(parameter_bundle_dict.get('s_r')) +'  d_0_r: ' + str(parameter_bundle_dict.get('s_m')) +'  s_m: ' + str(parameter_bundle_dict.get('d_0_r')) + ' rate_exploit: ' + str(parameter_bundle_dict.get('rate_exploit')) + ' rate_explore: ' + str(parameter_bundle_dict.get('rate_explore')))
+    print('s_m: ' + str(parameter_bundle_dict.get('s_m')) + '  d_0_m: ' + str(parameter_bundle_dict.get('d_0_m')) + '  s_0: ' + str(parameter_bundle_dict.get('s_0')) +'  s_r: ' + str(parameter_bundle_dict.get('s_r')) +'  d_0_r: ' + str(parameter_bundle_dict.get('d_0_r')) + ' rate_exploit: ' + str(parameter_bundle_dict.get('rate_exploit')) + ' rate_explore: ' + str(parameter_bundle_dict.get('rate_explore')))
 
 
 #
@@ -474,7 +471,7 @@ def setupTable(c1=10, c2=1):
     c2 = c2 - gl_noise_level
     global gl_decay
     gl_decay = figureDecayRate(c1, gl_decay_time, gl_noise_level)
-    for i in range(0, 19):
+    for i in range(len(gl_frac_table_e)):
         frac_e = gl_frac_table_e[i]
         frac_n = gl_frac_table_n[i]
         t = (i+1)*5  # In Fig. 2, measurements start after 5 minutes
@@ -520,7 +517,11 @@ def getLUT():
 # In fact, a single pheromone model does the job.
 #(This was formerly called testExp2 in an earlier iteration of the program.)
 def runExp12_LookupModel(c1=10, c2=1):
+    global gl_decay, gl_lut
     duration = 120
+    gl_lut = setupTable(c1, c2)
+    c1 = c1 - gl_noise_level
+    c2 = c2 - gl_noise_level
     fig = plt.figure()
     ax1 = fig.add_subplot(121)
     ax2 = fig.add_subplot(122)

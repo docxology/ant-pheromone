@@ -1,0 +1,22 @@
+# Changelog
+
+## 2026-12-24
+
+- Restored the recorded optimizer precision in the stored parameter bundles
+  (`gl_parameter_bundle_opt_12`, `gl_parameter_bundle_opt_4`,
+  `gl_parameter_bundle_opt_124`) so each bundle reproduces its documented
+  objective value. Regenerated `docs/manuscript/assets/foraging-curves.png`.
+- Clamped starting concentrations at or below the noise floor in `setupTable`,
+  `runExp12_LookupModel`, and `runExp12_AnalyticalModel`, matching the
+  convention already used by `exp12ScoreFunction` and the dynamic simulation.
+  Optimizer results can now be passed directly to the analytical display.
+- Moved the completed `AP-01`–`AP-03` items out of `TODO.md`.
+
+## 2026-12-23 — PR #14
+
+- `runExp12_LookupModel` now rebuilds its lookup table and decay rate from the
+  supplied concentrations.
+- Lookup-model branch concentrations no longer carry an extra noise-level
+  offset.
+- `printParameterBundle` prints correct labels and accepts `dict`, `list`, and
+  `ndarray` bundles.

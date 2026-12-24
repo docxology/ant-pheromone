@@ -36,10 +36,10 @@ trail-decay comparisons. The dynamic model uses the fitted bundle for
 the food-switch experiment, and `simulateDynamic(..., plot_p=False)`
 returns its branch-A trajectory for analysis.
 
-Use the default inputs for the lookup reproduction. The current function
-uses a lookup table and decay rate initialized at import, even when the
-caller supplies different starting concentrations. The analytical function
-accepts a parameter bundle and computes its own decay rate. The three
+Use the default inputs for the lookup reproduction, or supply starting
+concentrations to rebuild the lookup table and decay rate for that call.
+The analytical function accepts a parameter bundle and computes its own decay
+rate. The three
 `findOptimalParameters_*` functions rerun the original optimizations.
 The routine reproduction uses the stored fitted bundles.
 

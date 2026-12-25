@@ -26,13 +26,14 @@ E+F vs N.
 | Path | Role |
 |---|---|
 | `pheromoneModel.py` | The whole model, simulation, and figure generation |
+| `tests/` | Automated entry-point and regression tests (`tests/test_model.py`) |
 | `archives/` | Superseded implementations (`pheromone_simple_1.py`, `pheromones1.py`–`pheromones3.py`). Kept for provenance; not maintained |
-| `docs/AGENTS.md` | Directory-scoped guidance (single-file research code, no packaging, no CI) |
-| `README.md` | Purpose and links to the maintained documentation |
+| `docs/AGENTS.md` | Directory-scoped guidance (single-file research code, no packaging) |
+| `README.md` | Purpose, usage, and links to the maintained documentation |
 
-There is no `src/`–`tests/` split, no packaging metadata, and no CI. Do not add
-them to "modernise" the repository: the module being directly importable is the
-published artefact.
+There is no `src/` split or packaging metadata: the module at the repository
+root stays directly importable as the published artefact. The automated test
+suite lives in `tests/`, and CI runs lint and tests on push/PR.
 
 ## Running
 
@@ -58,7 +59,9 @@ plumbing.
 
 ## Verification
 
-There is no test suite. Verification means regenerating the figures for both
-experimental conditions and comparing them with the published figures. Report
-which entry point you ran and which figure you inspected; do not describe the
-model as passing tests it does not have.
+Run the automated tests with `MPLBACKEND=Agg .venv/bin/python -m pytest tests -q`
+(covering the lookup table, analytical model, dynamic simulation, score
+functions, and the headless figure renderer). Numerical changes still alter
+published results: if you change a constant or a solver, say which figure or
+table it moves, and regenerate that output and compare it with the published
+figures. Report which entry point you ran and which figure you inspected.

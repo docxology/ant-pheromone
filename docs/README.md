@@ -55,6 +55,7 @@ the PNG to the path you supply.
 
 Check both decay comparisons, the food-switch timing, and the plotted
 fraction range. The [manuscript](manuscript/README.md) explains the origin
-and limitations of the embedded observations. The project ships no unit-test
-suite. Its native verification exercises the original plot functions and
-checks the resulting curves.
+and limitations of the embedded observations. The project's automated tests
+live in `tests/test_model.py` and run with
+`MPLBACKEND=Agg .venv/bin/python -m pytest tests -q`; the native verification
+above still exercises the original plot functions for visual curve checks.

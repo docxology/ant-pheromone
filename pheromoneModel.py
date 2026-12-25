@@ -160,7 +160,7 @@ gl_frac_table_exp4 = [.57, .57, .60, .56, .52, .54, .68, .62, .68, .72,   #0-9
                       
 
 def plotFracTable(frac_table = None):
-    if frac_table == None:
+    if frac_table is None:
         frac_table = gl_frac_table_exp4
 
     fig = plt.figure()

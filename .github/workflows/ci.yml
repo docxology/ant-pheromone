@@ -30,6 +30,6 @@ jobs:
           MPLBACKEND=Agg uv run --locked --no-sync pytest tests -q
       - name: Check versioning and manuscript
         run: |
-          python scripts/check_versioning.py
-          python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
-          python scripts/render_manuscript.py --root . --check
+          uv run --locked --no-sync python scripts/check_versioning.py
+          uv run --locked --no-sync python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
+          uv run --locked --no-sync python scripts/render_manuscript.py --root . --check

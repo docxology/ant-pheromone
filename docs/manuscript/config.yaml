@@ -2,6 +2,7 @@ paper:
   title: "Reproducing a Single-Pheromone Model of Big-Headed Ant Foraging"
   subtitle: "A software companion for the trail-decay and food-switch experiments"
   version: "2026.12.24"
+  date: "2026-12-24"
 
 authors:
   - name: "Eric Saund"
@@ -13,6 +14,7 @@ publication:
 
 metadata:
   language: "en"
+  license: "MIT"
 
 manuscript_dir: "docs/manuscript"
 

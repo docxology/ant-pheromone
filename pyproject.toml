@@ -18,6 +18,13 @@ dependencies = [
     "scipy==1.17.0",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "pyyaml>=6",
+]
+
 [project.urls]
 Repository = "https://github.com/docxology/ant-pheromone"
 ModelPaper = "https://doi.org/10.1016/j.cogsys.2023.02.005"

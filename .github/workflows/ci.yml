@@ -17,23 +17,17 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
-      - name: Set up Python 3.12
-        run: uv python install 3.12
-      - name: Install pinned runtime dependencies and test tools
-        run: >-
-          uv pip install --system
-          --requirements docs/requirements.txt
-          "pytest>=8" "ruff>=0.6" "pyyaml"
+      - name: Install locked runtime and dev dependencies
+        run: uv sync --locked --group dev --python 3.12
       - name: Lint
         run: >-
-          ruff check
+          uv run --locked --no-sync ruff check
           pheromoneModel.py
           tests
           docs/manuscript/assets/render_figure.py
       - name: Tests
         run: >-
-          MPLBACKEND=Agg
-          pytest tests -q
+          MPLBACKEND=Agg uv run --locked --no-sync pytest tests -q
       - name: Check versioning and manuscript
         run: |
           python scripts/check_versioning.py

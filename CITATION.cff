@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software or its reproduction manuscript, please cite it using the metadata below."
+type: software
+title: "Reproducing a Single-Pheromone Model of Big-Headed Ant Foraging"
+version: "2026.12.24"
+date-released: "2026-12-24"
+repository-code: "https://github.com/docxology/ant-pheromone"
+license: MIT
+authors:
+  - family-names: Saund
+    given-names: Eric
+  - family-names: Friedman
+    given-names: "Daniel Ari"
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+    affiliation: "Active Inference Institute"
+keywords:
+  - ant foraging
+  - pheromone model
+  - reproduction
+  - docxology
+references:
+  - type: article
+    title: "A single-pheromone model accounts for empirical patterns of ant colony foraging previously modeled using two pheromones"
+    authors:
+      - family-names: Saund
+        given-names: Eric
+      - family-names: Friedman
+        given-names: "Daniel Ari"
+    year: 2023
+    journal: "Cognitive Systems Research"
+    volume: 80
+    start: 81
+    end: 89
+    doi: "10.1016/j.cogsys.2023.02.005"

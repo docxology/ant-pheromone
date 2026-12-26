@@ -1,0 +1,27 @@
+# Metadata-only PEP 621 manifest for the docxology public-repository standard.
+# ant-pheromone is a single directly importable root module, not a buildable
+# distribution: there is no build backend and no src/ package layout.
+[project]
+name = "ant-pheromone"
+version = "2026.12.24"
+description = "Python reproduction companion for the single-pheromone model of big-headed ant foraging"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Eric Saund" },
+    { name = "Daniel Ari Friedman", email = "daniel@activeinference.institute" },
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "matplotlib==3.10.8",
+    "numpy==2.3.5",
+    "scipy==1.17.0",
+]
+
+[project.urls]
+Repository = "https://github.com/docxology/ant-pheromone"
+ModelPaper = "https://doi.org/10.1016/j.cogsys.2023.02.005"
+TargetPaper = "https://doi.org/10.1242/jeb.029827"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

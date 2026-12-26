@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-24
+## [Unreleased]
+
+- Adopt the docxology public-repository standard documentation, citation, metadata-only project manifest, manuscript validation, and CI checks; no model behavior, recorded result, or figure changes.
+
+## [2026.12.24] - 2026-12-24
 
 - Restored the recorded optimizer precision in the stored parameter bundles
   (`gl_parameter_bundle_opt_12`, `gl_parameter_bundle_opt_4`,

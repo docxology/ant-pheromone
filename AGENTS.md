@@ -31,8 +31,12 @@ E+F vs N.
 | `docs/AGENTS.md` | Directory-scoped guidance (single-file research code, no packaging) |
 | `README.md` | Purpose, usage, and links to the maintained documentation |
 
-There is no `src/` split or packaging metadata: the module at the repository
-root stays directly importable as the published artefact. The automated test
+There is no `src/` split or importable distribution: the module at the
+repository root stays directly importable as the published artefact.
+`pyproject.toml` is a metadata-only PEP 621 manifest required by the docxology
+public-repository standard (version, dependencies, and metadata) and
+intentionally declares no build backend. Do not add packaging or build tooling
+to "modernise" it. The automated test
 suite lives in `tests/`, and CI runs lint and tests on push/PR.
 
 ## Running

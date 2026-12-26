@@ -1,5 +1,14 @@
 # Ant foraging model documentation
 
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete map of documentation pages and guides.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard this repository follows.
+- [Verification](verification.md) — exact model, test, figure, and standard verification commands.
+- [Getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), and [versioning and releases](guides/versioning-and-releases.md) — task-oriented guides.
+- [API index](api/index.md) and [model API](api/README.md) — function and helper reference.
+- [Release notes v2026.12.24](releases/v2026.12.24.md) — release record and standard adoption.
+
 - [Setup](#setup)
 - [Run the model](#run-the-model)
 - [Model API](api/README.md)

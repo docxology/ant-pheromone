@@ -44,3 +44,8 @@ the experiment, methods, curves, limits, and references sections, including
 both panels in the figure. Review `output/reports/validation_report.md` and
 `output/reports/rendered_provenance.json` for the validation verdict and source
 bindings.
+
+
+## Repository-standard configuration and offline validation
+
+`config.yaml` declares `paper.version: "2026.12.24"` and lists the six existing placeholder-free sections in order (`00_abstract.md`, `01_experiments.md`, `02_methods.md`, `03_reproduced_curves.md`, `04_limitations.md`, `99_references.md`). `scripts/render_manuscript.py` validates and renders them offline to `output/manuscript/` with a deterministic SHA-256 manifest; see [../guides/manuscript-rendering.md](../guides/manuscript-rendering.md). The actual comparison figure, registry, and headless generator live in [assets/README.md](assets/README.md); [figures/README.md](figures/README.md) records the standard figure-location note. The pinned Template PDF build remains documented above.

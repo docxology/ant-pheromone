@@ -1,5 +1,7 @@
 # Model API
 
+The complete function and helper index is in [index.md](index.md).
+
 The maintained interface is the directly imported
 [`pheromoneModel.py`](../../pheromoneModel.py). Use the
 [setup and run guide](../README.md#setup) to prepare the numerical environment.

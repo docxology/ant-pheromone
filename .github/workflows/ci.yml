@@ -23,7 +23,7 @@ jobs:
         run: >-
           uv pip install --system
           --requirements docs/requirements.txt
-          "pytest>=8" "ruff>=0.6"
+          "pytest>=8" "ruff>=0.6" "pyyaml"
       - name: Lint
         run: >-
           ruff check
@@ -34,3 +34,8 @@ jobs:
         run: >-
           MPLBACKEND=Agg
           pytest tests -q
+      - name: Check versioning and manuscript
+        run: |
+          python scripts/check_versioning.py
+          python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
+          python scripts/render_manuscript.py --root . --check

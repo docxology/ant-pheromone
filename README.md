@@ -36,3 +36,7 @@ optimisation entry points, and curve verification. Code is MIT licensed and
 
 [Saund and Friedman (2023)](https://doi.org/10.1016/j.cogsys.2023.02.005) ·
 [Dussutour et al. (2009)](https://doi.org/10.1242/jeb.029827)
+
+## Citation
+
+Cite the software using [CITATION.cff](CITATION.cff) and the companion reproduction manuscript. The modeled study is Saund and Friedman (2023), *Cognitive Systems Research* 80:81–89, DOI [10.1016/j.cogsys.2023.02.005](https://doi.org/10.1016/j.cogsys.2023.02.005). The experimental target is Dussutour et al. (2009), *Journal of Experimental Biology* 212:2337–2348, DOI [10.1242/jeb.029827](https://doi.org/10.1242/jeb.029827). The BibTeX bibliography is `docs/manuscript/references.bib`.

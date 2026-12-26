@@ -1,0 +1,33 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "ant-pheromone",
+  "alternateName": "Reproducing a Single-Pheromone Model of Big-Headed Ant Foraging",
+  "description": "Python reproduction companion for the single-pheromone model of big-headed ant foraging described by Saund and Friedman, comparing predicted branch preferences with observations transcribed from Dussutour et al.",
+  "version": "2026.12.24",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/docxology/ant-pheromone",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Eric",
+      "familyName": "Saund"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman",
+      "@id": "https://orcid.org/0000-0001-6232-9096"
+    }
+  ],
+  "datePublished": "2026-12-24",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "keywords": [
+    "ant foraging",
+    "pheromone model",
+    "reproduction",
+    "docxology"
+  ]
+}

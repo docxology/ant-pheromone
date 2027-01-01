@@ -41,7 +41,7 @@ Complete index of tracked documentation for ant-pheromone at version `2026.12.24
 
 | Document | Purpose |
 | --- | --- |
-| [requirements.txt](requirements.txt) | Pinned numerical environment |
+| [requirements.txt](requirements.txt) | Pinned Python environment pins (runtime and dev tools, matching `uv.lock`) |
 | [AGENTS.md](AGENTS.md) | Repository working rules |
 | [manuscript/AGENTS.md](manuscript/AGENTS.md) | Manuscript editing rules |
 | [api/AGENTS.md](api/AGENTS.md) | API documentation guidance |

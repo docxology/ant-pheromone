@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 - Adopt the docxology public-repository standard documentation, citation, metadata-only project manifest, manuscript validation, and CI checks; no model behavior, recorded result, or figure changes.
+- Document the locked `uv sync --locked --group dev --python 3.12` environment for setup and tests, and align `docs/requirements.txt` with `uv.lock` (including pytest, PyYAML, Ruff, and the `pyparsing` pin).
+- Make the offline manuscript render run citeproc with the bibliography and manuscript resource path, embed the figure in standalone HTML, and fail on Pandoc warnings instead of silently dropping citations, references, or the figure.
+- Update the manuscript `ant-source` citation to revision `15ccb90`, the 2026.12.24 commit whose parameter bundles reproduce the checked-in figure.
+- Fix the `run.sh` Python 3 fallback and make it exit nonzero when PyYAML or pytest is missing.
 
 ## [2026.12.24] - 2026-12-24
 

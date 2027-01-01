@@ -1,12 +1,11 @@
 # Verification — ant-pheromone
 
-Run verification from a clean checkout with Python 3.12 and [uv](https://docs.astral.sh/uv/). The model is the single root module `pheromoneModel.py`; the pinned numerical environment is `docs/requirements.txt`.
+Run verification from a clean checkout with Python 3.12 and [uv](https://docs.astral.sh/uv/). The model is the single root module `pheromoneModel.py`; `uv.lock` pins the runtime and dev environment (including pytest, Ruff, and PyYAML), and `docs/requirements.txt` mirrors the same pins.
 
 ## Environment and tests
 
 ```bash
-uv venv --python 3.12 .venv
-uv pip sync --python .venv/bin/python docs/requirements.txt
+uv sync --locked --group dev --python 3.12
 MPLBACKEND=Agg .venv/bin/python -m pytest tests -q
 ```
 
@@ -25,7 +24,7 @@ Inspect the rendered figure for both decay comparisons, food-switch timing, and 
 
 ## Repository-standard checks
 
-The helper scripts need PyYAML in the Python environment (for example `uv pip install --python .venv/bin/python pyyaml` or a Python environment with PyYAML):
+The helper scripts need PyYAML, which the locked environment above installs:
 
 ```bash
 .venv/bin/python scripts/check_versioning.py

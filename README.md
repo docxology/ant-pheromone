@@ -14,9 +14,8 @@ branch preferences with observations transcribed from Dussutour et al.
 reproduction uses the single root module `pheromoneModel.py`.
 
 ```bash
-# Create the pinned environment from docs/requirements.txt
-uv venv --python 3.12 .venv
-uv pip sync --python .venv/bin/python docs/requirements.txt
+# Create the locked Python 3.12 environment (runtime plus dev tools)
+uv sync --locked --group dev --python 3.12
 
 # Run the main entry points (set MPLBACKEND=Agg for headless use)
 .venv/bin/python -c 'import pheromoneModel as ph; ph.runExp12_LookupModel()'

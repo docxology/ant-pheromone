@@ -18,12 +18,11 @@
 ## Setup
 
 The reproduction uses [a single Python module](../pheromoneModel.py). Install
-[uv](https://docs.astral.sh/uv/) and prepare the pinned Python 3.12 dependency
-environment from the repository root.
+[uv](https://docs.astral.sh/uv/) and prepare the locked Python 3.12 dependency
+environment (runtime plus dev tools) from the repository root.
 
 ```bash
-uv venv --python 3.12 .venv
-uv pip sync --python .venv/bin/python docs/requirements.txt
+uv sync --locked --group dev --python 3.12
 ```
 
 The older implementations under [archives](../archives/) remain a historical

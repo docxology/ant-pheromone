@@ -12,12 +12,12 @@ All six listed sections are placeholder-free.
 
 ## Standard offline render
 
-The helper scripts require PyYAML in the Python environment:
+The helper scripts require PyYAML, which the locked environment provides (`uv sync --locked --group dev --python 3.12`):
 
 ```bash
-python scripts/render_manuscript.py --root . --validate-only
-python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
-python scripts/render_manuscript.py --root . --check
+.venv/bin/python scripts/render_manuscript.py --root . --validate-only
+.venv/bin/python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
+.venv/bin/python scripts/render_manuscript.py --root . --check
 ```
 
 Rendered output belongs under ignored `output/manuscript/` with a deterministic `render_manifest.json` of SHA-256 digests; never hand-edit rendered outputs. Regenerate the figure with `MPLBACKEND=Agg .venv/bin/python docs/manuscript/assets/render_figure.py docs/manuscript/assets/foraging-curves.png`; the `assets/README.md` and `assets/figure_registry.json` record caption and alternative text.

@@ -5,11 +5,10 @@ ant-pheromone is a Python reproduction companion for the single-pheromone model 
 ## Prerequisites and setup
 
 - Python 3.12 and [uv](https://docs.astral.sh/uv/)
-- Pinned numerical dependencies in [../requirements.txt](../requirements.txt) (`matplotlib`, `numpy`, `scipy`)
+- Locked Python 3.12 environment from `uv.lock` with runtime dependencies (`matplotlib`, `numpy`, `scipy`) plus dev tools (`pytest`, Ruff, PyYAML); [../requirements.txt](../requirements.txt) mirrors the same pins
 
 ```bash
-uv venv --python 3.12 .venv
-uv pip sync --python .venv/bin/python docs/requirements.txt
+uv sync --locked --group dev --python 3.12
 ```
 
 ## Run the model

@@ -115,12 +115,13 @@ def render_manuscript(root: Path, output_dir=None, formats=("md", "html", "pdf")
     env = dict(os.environ); env["SOURCE_DATE_EPOCH"] = SOURCE_DATE_EPOCH
     renderers = {"md": "builtin-concat"}; outputs = {"_combined_manuscript.md": _sha256(combined_path)}; skipped = []
     requested = tuple(formats)
+    pandoc_common = ["--citeproc", f"--bibliography={base / 'references.bib'}", f"--resource-path={base}", "--fail-if-warnings"]
     if "html" in requested:
         html_path = out / "manuscript.html"; pandoc = shutil.which("pandoc")
         if pandoc:
             hp = out / ".manuscript-header.html"
             hp.write_text("<style>body{max-width:52rem;margin:2rem auto;padding:0 1.25rem;font:16px/1.55 system-ui,sans-serif;}pre,code{font-family:ui-monospace,monospace;}table{border-collapse:collapse;}td,th{padding:.25rem .5rem;border:1px solid #999;}</style>\n", encoding="utf-8")
-            r = subprocess.run([pandoc, str(combined_path), "-f", "markdown", "-t", "html5", "--standalone", "-H", str(hp), "-o", str(html_path)], cwd=out, env=env, capture_output=True, text=True)
+            r = subprocess.run([pandoc, str(combined_path), "-f", "markdown", "-t", "html5", "--standalone", "--embed-resources", "-H", str(hp), *pandoc_common, "-o", str(html_path)], cwd=out, env=env, capture_output=True, text=True)
             hp.unlink(missing_ok=True)
             if r.returncode != 0: raise RuntimeError(f"pandoc failed: {r.stderr[-1000:]}")
             renderers["html"] = "pandoc"
@@ -130,7 +131,7 @@ def render_manuscript(root: Path, output_dir=None, formats=("md", "html", "pdf")
     if "pdf" in requested:
         pdf_path = out / "manuscript.pdf"; pandoc, xelatex = shutil.which("pandoc"), shutil.which("xelatex")
         if pandoc and xelatex:
-            r = subprocess.run([pandoc, str(combined_path), "-f", "markdown", "-o", str(pdf_path), "--pdf-engine=xelatex", "-V", "geometry:margin=1in", "-V", "fontsize=11pt", "--metadata", f"title={title}"], cwd=out, env=env, capture_output=True, text=True)
+            r = subprocess.run([pandoc, str(combined_path), "-f", "markdown", "-o", str(pdf_path), "--pdf-engine=xelatex", "-V", "geometry:margin=1in", "-V", "fontsize=11pt", "--metadata", f"title={title}", *pandoc_common], cwd=out, env=env, capture_output=True, text=True)
             if r.returncode != 0: raise RuntimeError(f"pdf render failed: {r.stderr[-1000:]}")
             outputs["manuscript.pdf"] = _sha256(pdf_path); renderers["pdf"] = "pandoc+xelatex"
         else:

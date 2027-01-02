@@ -9,4 +9,4 @@ at their recorded minutes. The module imputes the minute-zero point
 from the first plotted value, so the panel omits that duplicate
 [@ant-source; @dussutour2009].
 
-![Model curves and transcribed observations for the decay and dynamic experiments. Dashed vertical lines mark the two food switches.](assets/foraging-curves.png){#fig:foraging_curves width=88% fig-alt="Two panels show E+F preference declining in the decay experiments and branch-A preference falling then rising following the food switches."}
+![Model curves and transcribed observations for the decay and dynamic experiments. Dashed vertical lines mark the two food switches.](figures/foraging-curves.png){#fig:foraging_curves width=88% fig-alt="Two panels show E+F preference declining in the decay experiments and branch-A preference falling then rising following the food switches."}

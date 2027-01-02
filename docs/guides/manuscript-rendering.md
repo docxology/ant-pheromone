@@ -20,7 +20,7 @@ The helper scripts require PyYAML, which the locked environment provides (`uv sy
 .venv/bin/python scripts/render_manuscript.py --root . --check
 ```
 
-Rendered output belongs under ignored `output/manuscript/` with a deterministic `render_manifest.json` of SHA-256 digests; never hand-edit rendered outputs. Regenerate the figure with `MPLBACKEND=Agg .venv/bin/python docs/manuscript/assets/render_figure.py docs/manuscript/assets/foraging-curves.png`; the `assets/README.md` and `assets/figure_registry.json` record caption and alternative text.
+Rendered output belongs under ignored `output/manuscript/` with a deterministic `render_manifest.json` of SHA-256 digests; never hand-edit rendered outputs. Regenerate the figure with `MPLBACKEND=Agg .venv/bin/python docs/manuscript/assets/render_figure.py docs/manuscript/figures/foraging-curves.png`; the `assets/README.md` and `assets/figure_registry.json` record caption and alternative text.
 
 ## Pinned Template PDF build
 

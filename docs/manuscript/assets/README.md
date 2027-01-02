@@ -2,7 +2,7 @@
 
 - [Figure script](render_figure.py) runs the fitted analytical decay model
   and the dynamic simulation, and plots them beside the transcribed observations.
-- [Checked-in figure](foraging-curves.png) is staged for the manuscript.
+- [Checked-in figure](../figures/foraging-curves.png) is staged for the manuscript.
 - [Figure registry](figure_registry.json) records its label, caption, alternative
   text and producer.
 

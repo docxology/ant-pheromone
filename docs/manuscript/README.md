@@ -9,7 +9,7 @@ To regenerate the figure under the [pinned numerical environment](../README.md#s
 run this command from the repository root.
 
 ```bash
-.venv/bin/python docs/manuscript/assets/render_figure.py docs/manuscript/assets/foraging-curves.png
+.venv/bin/python docs/manuscript/assets/render_figure.py docs/manuscript/figures/foraging-curves.png
 ```
 
 ## Render and validate
@@ -27,7 +27,7 @@ Run from the root of the ant-pheromone checkout.
 model_checkout="$(pwd -P)"
 renderer_checkout="$(mktemp -d)/template"
 mkdir -p output/figures
-cp docs/manuscript/assets/foraging-curves.png docs/manuscript/assets/figure_registry.json output/figures/
+cp docs/manuscript/figures/foraging-curves.png docs/manuscript/assets/figure_registry.json output/figures/
 
 git clone https://github.com/docxology/template.git "$renderer_checkout"
 git -C "$renderer_checkout" checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
@@ -48,4 +48,4 @@ bindings.
 
 ## Repository-standard configuration and offline validation
 
-`config.yaml` declares `paper.version: "2026.12.24"` and lists the six existing placeholder-free sections in order (`00_abstract.md`, `01_experiments.md`, `02_methods.md`, `03_reproduced_curves.md`, `04_limitations.md`, `99_references.md`). `scripts/render_manuscript.py` validates and renders them offline to `output/manuscript/` with a deterministic SHA-256 manifest; see [../guides/manuscript-rendering.md](../guides/manuscript-rendering.md). The actual comparison figure, registry, and headless generator live in [assets/README.md](assets/README.md); [figures/README.md](figures/README.md) records the standard figure-location note. The pinned Template PDF build remains documented above.
+`config.yaml` declares `paper.version: "2026.12.24"` and lists the six existing placeholder-free sections in order (`00_abstract.md`, `01_experiments.md`, `02_methods.md`, `03_reproduced_curves.md`, `04_limitations.md`, `99_references.md`). `scripts/render_manuscript.py` validates and renders them offline to `output/manuscript/` with a deterministic SHA-256 manifest; see [../guides/manuscript-rendering.md](../guides/manuscript-rendering.md). The [comparison figure](figures/README.md) and its [registry and generator](assets/README.md) are checked in separately. The pinned Template PDF build remains documented above.

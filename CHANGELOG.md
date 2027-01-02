@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Move the unchanged comparison figure to `docs/manuscript/figures/` so the pinned Template renderer can match it to its registry entry.
 - Adopt the docxology public-repository standard documentation, citation, metadata-only project manifest, manuscript validation, and CI checks; no model behavior, recorded result, or figure changes.
 - Document the locked `uv sync --locked --group dev --python 3.12` environment for setup and tests, and align `docs/requirements.txt` with `uv.lock` (including pytest, PyYAML, Ruff, and the `pyparsing` pin).
 - Make the offline manuscript render run citeproc with the bibliography and manuscript resource path, embed the figure in standalone HTML, and fail on Pandoc warnings instead of silently dropping citations, references, or the figure.
